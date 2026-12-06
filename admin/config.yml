@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: YOUR_GITHUB_NAME/YOUR_REPOSITORY
+  repo: serinayamashiro/serinayamashiro
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
