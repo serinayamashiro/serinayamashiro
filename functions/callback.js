@@ -72,8 +72,9 @@ export async function onRequestGet({ request, env }) {
         });
 
         const notify = () => {
-          window.opener.postMessage("authorizing:github", origin);
-        };
+  window.opener.postMessage("authorizing:github", origin);
+  window.opener.postMessage(${payload}, origin);
+};
 
         timer = setInterval(notify, 500);
         notify();
