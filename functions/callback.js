@@ -33,32 +33,57 @@ export async function onRequestGet({ request, env }) {
   const data = await response.json();
 
   if (!response.ok || !data.access_token) {
-    return new Response("Authentication failed", {
+    return new Response("GitHub authentication failed", {
       status: 401
     });
   }
 
-  const message = JSON.stringify({
-    token: data.access_token,
-    provider: "github"
-  });
-
   const payload = JSON.stringify(
-    "authorization:github:success:" + message
+    "authorization:github:success:" +
+    JSON.stringify({
+      token: data.access_token,
+      provider: "github"
+    })
   ).replace(/</g, "\\u003c");
 
   return new Response(`
     <!doctype html>
-    <html>
+    <html lang="ja">
+    <meta charset="utf-8">
+    <title>GitHub認証</title>
     <body>
+    <h2 id="status">GitHub認証成功・接続中...</h2>
     <script>
       const origin = ${JSON.stringify(origin)};
-      window.addEventListener("message", function(e) {
-        if (e.origin !== origin || e.source !== window.opener) return;
-        window.opener.postMessage(${payload}, origin);
-      });
-      if (window.opener) {
-        window.opener.postMessage("authorizing:github", origin);
+      const status = document.getElementById("status");
+
+      if (!window.opener) {
+        status.textContent = "元の管理画面との接続が切れています";
+      } else {
+        let timer;
+
+        window.addEventListener("message", function(e) {
+          if (e.origin !== origin ||
+              e.source !== window.opener) return;
+
+          clearInterval(timer);
+          window.opener.postMessage(${payload}, origin);
+          status.textContent = "認証情報を送信しました";
+        });
+
+        const notify = () => {
+          window.opener.postMessage("authorizing:github", origin);
+        };
+
+        timer = setInterval(notify, 500);
+        notify();
+
+        setTimeout(() => {
+          clearInterval(timer);
+          if (status.textContent.includes("接続中")) {
+            status.textContent = "管理画面から応答がありません";
+          }
+        }, 10000);
       }
     </script>
     </body>
