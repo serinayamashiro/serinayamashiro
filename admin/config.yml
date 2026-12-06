@@ -12,7 +12,7 @@ collections:
     label: サイト更新
     files:
       - name: content
-        label: ブログ・お知らせ・プロフィール・グッズ
+        label: ブログ・お知らせ・プロフィール
         file: content/site.json
         format: json
         fields:
@@ -36,8 +36,8 @@ collections:
             fields:
               - {label: 名前, name: name, widget: string}
               - {label: 自己紹介, name: body, widget: text}
-          - label: グッズ
-            name: shop
+          - label: 
+            name: 
             widget: list
             required: false
             fields:
