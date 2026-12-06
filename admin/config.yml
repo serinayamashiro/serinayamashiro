@@ -36,8 +36,8 @@ collections:
             fields:
               - {label: 名前, name: name, widget: string}
               - {label: 自己紹介, name: body, widget: text}
-          - label: 
-            name: 
+          - label: 準備中
+            name: shop
             widget: list
             required: false
             fields:
