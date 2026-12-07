@@ -27,4 +27,5 @@ collections:
             widget: list
             fields:
               - {label: 日付, name: date, widget: datetime, format: 'YYYY-MM-DD', time_format: false}
+              - {label: タイトル, name: title, widget: string}
               - {label: 本文, name: body, widget: text}
