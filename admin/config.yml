@@ -12,36 +12,19 @@ collections:
     label: サイト更新
     files:
       - name: content
-        label: ブログ・お知らせ・プロフィール
+        label: プロフィール・ニュース
         file: content/site.json
         format: json
         fields:
-          - label: ブログ
-            name: diary
-            widget: list
-            fields:
-              - {label: 日付, name: date, widget: datetime, format: 'YYYY-MM-DD', time_format: false}
-              - {label: タイトル, name: title, widget: string}
-              - {label: 本文, name: body, widget: text}
-              - {label: 写真, name: image, widget: image, required: false}
-          - label: お知らせ
-            name: news
-            widget: list
-            fields:
-              - {label: 日付, name: date, widget: datetime, format: 'YYYY-MM-DD', time_format: false}
-              - {label: 本文, name: body, widget: text}
           - label: プロフィール
             name: profile
             widget: object
             fields:
               - {label: 名前, name: name, widget: string}
               - {label: 自己紹介, name: body, widget: text}
-          - label: 準備中
-            name: shop
+          - label: ニュース
+            name: news
             widget: list
-            required: false
             fields:
-              - {label: 商品名, name: title, widget: string}
-              - {label: 説明, name: body, widget: text}
-              - {label: 写真, name: image, widget: image, required: false}
-              - {label: 購入先URL, name: url, widget: string, required: false}
+              - {label: 日付, name: date, widget: datetime, format: 'YYYY-MM-DD', time_format: false}
+              - {label: 本文, name: body, widget: text}
