@@ -53,7 +53,7 @@ const pages=['home','profile','news'];function route(){let p=location.hash.slice
       });
     }
     const home=document.querySelector('#home');
-    render(home,news.slice(0,1),home.querySelector('p'));
+    render(home,news.slice(0,5),home.querySelector('p'));
     render(document.querySelector('#news'),news,null);
   } catch(error) { console.error('サイトデータの読み込みに失敗しました',error); }
 })();
